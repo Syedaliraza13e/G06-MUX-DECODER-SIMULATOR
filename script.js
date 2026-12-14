@@ -16,22 +16,12 @@ function mux4to1(D0, D1, D2, D3, S1, S0) {
     }
 }
 
-console.log(mux4to1(1, 0, 0, 0, 0, 0));
-console.log(mux4to1(0, 1, 0, 0, 0, 1));
-console.log(mux4to1(0, 0, 1, 0, 1, 0));
-console.log(mux4to1(1, 1, 0, 1, 1, 0));
-
 function decoder2to4(A, B) {
     let select = A * 2 + B;
     let outputs = [0, 0, 0, 0];
     outputs[select] = 1;
     return outputs;
 }
-
-console.log(decoder2to4(0, 0));
-console.log(decoder2to4(0, 1));
-console.log(decoder2to4(1, 0));
-console.log(decoder2to4(1, 1));
 
 function muxWithCheck(d0, d1, d2, d3, s1, s0) {
     let names = ["D0", "D1", "D2", "D3", "S1", "S0"];
@@ -41,21 +31,19 @@ function muxWithCheck(d0, d1, d2, d3, s1, s0) {
         let text = String(values[i]).trim();
 
         if (text === "") {
-            return "Error: " + names[i] + " is empty. Please enter 0 or 1 only";
+            return "Error: " + names[i] + " is empty. Please enter 0 or 1.";
         }
 
         if (text !== "0" && text !== "1") {
-            return "Error: " + names[i] + " is invalid. Please enter 0 or 1 only";
+            return "Error: " + names[i] + " is invalid. Please enter 0 or 1.";
         }
     }
 
-    return mux4to1(Number(d0), Number(d1), Number(d2), Number(d3), Number(s1), Number(s0));
+    return mux4to1(
+        Number(d0), Number(d1), Number(d2),
+        Number(d3), Number(s1), Number(s0)
+    );
 }
-
-console.log(muxWithCheck("1", "0", "1", "0", "1", "0"));
-console.log(muxWithCheck("1", "", "1", "0", "1", "0"));
-console.log(muxWithCheck("1", "0", "5", "0", "1", "0"));
-console.log(muxWithCheck("1", "0", "abc", "0", "1", "0"));
 
 function runMux() {
     let d0 = document.getElementById("d0").value;
@@ -67,91 +55,38 @@ function runMux() {
 
     let answer = muxWithCheck(d0, d1, d2, d3, s1, s0);
 
-    document.getElementById("muxResult").innerText = "Output: " + answer;
-}
-function decoderWithCheck(a, b) {
-    let names = ["A", "B"];
-    let values = [a, b];
-
-    for (let i = 0; i < values.length; i++) {
-        let text = String(values[i]).trim();
-
-        if (text === "") {
-            return "Error: " + names[i] + " is empty. Please enter 0 or 1 only";
-        }
-        if (text !== "0" && text !== "1") {
-            return "Error: " + names[i] + " is invalid. Please enter 0 or 1 only";
-        }
+    if (String(answer).startsWith("Error:")) {
+        document.getElementById("muxError").innerText = answer;
+        document.getElementById("muxResult").innerText = "Result will appear here.";
     }
-
-    return decoder2to4(Number(a), Number(b));
+    else {
+        document.getElementById("muxError").innerText = "";
+        document.getElementById("muxResult").innerText = "Output: " + answer;
+    }
 }
 
 function runDecoder() {
-    let a = document.getElementById("a").value;
-    let b = document.getElementById("b").value;
+    let a = document.getElementById("a").value.trim();
+    let b = document.getElementById("b").value.trim();
 
-    let result = decoderWithCheck(a, b);
-    let message = document.getElementById("decoderError");
+    let error = document.getElementById("decoderError");
 
-    if (typeof result === "string") {
-        message.innerText = result;
-        for (let i = 0; i < 4; i++) {
-            document.getElementById("y" + i).innerText = "0";
-        }
+    if (a === "" || b === "") {
+        error.innerText = "Error: Please fill both inputs.";
         return;
     }
 
-    message.innerText = "";
-    for (let i = 0; i < 4; i++) {
-        document.getElementById("y" + i).innerText = result[i];
+    if ((a !== "0" && a !== "1") || (b !== "0" && b !== "1")) {
+        error.innerText = "Error: Invalid input. Please enter 0 or 1 only.";
+        return;
     }
+
+    error.innerText = "";
+
+    let outputs = decoder2to4(Number(a), Number(b));
+
+    document.getElementById("y0").innerText = outputs[0];
+    document.getElementById("y1").innerText = outputs[1];
+    document.getElementById("y2").innerText = outputs[2];
+    document.getElementById("y3").innerText = outputs[3];
 }
-
-let decoderTable = [
-    [0, 0, 1, 0, 0, 0],
-    [0, 1, 0, 1, 0, 0],
-    [1, 0, 0, 0, 1, 0],
-    [1, 1, 0, 0, 0, 1]
-];
-
-let muxTable = [
-    [0, 0, "D0"],
-    [0, 1, "D1"],
-    [1, 0, "D2"],
-    [1, 1, "D3"]
-];
-
-function checkBinary(names, values) {
-    for (let i = 0; i < values.length; i++) {
-        let text = String(values[i]).trim();
-
-        if (text === "") {
-            return "Error: " + names[i] + " is empty. Please enter 0 or 1 only";
-        }
-        if (text !== "0" && text !== "1") {
-            return "Error: " + names[i] + " is invalid. Please enter 0 or 1 only";
-        }
-    }
-    return "";
-}
-
-function getDecoderRow(a, b) {
-    let error = checkBinary(["A", "B"], [a, b]);
-    if (error !== "") {
-        return error;
-    }
-    return Number(a) * 2 + Number(b);
-}
-
-function getMuxRow(s1, s0) {
-    let error = checkBinary(["S1", "S0"], [s1, s0]);
-    if (error !== "") {
-        return error;
-    }
-    return Number(s1) * 2 + Number(s0);
-}
-
-console.log(getDecoderRow("0", "1"));
-console.log(getMuxRow("1", "0"));
-console.log(getDecoderRow("", "1"));
