@@ -69,23 +69,41 @@ function runMux() {
 
     document.getElementById("muxResult").innerText = "Output: " + answer;
 }
+function decoderWithCheck(a, b) {
+    let names = ["A", "B"];
+    let values = [a, b];
+
+    for (let i = 0; i < values.length; i++) {
+        let text = String(values[i]).trim();
+
+        if (text === "") {
+            return "Error: " + names[i] + " is empty. Please enter 0 or 1 only";
+        }
+        if (text !== "0" && text !== "1") {
+            return "Error: " + names[i] + " is invalid. Please enter 0 or 1 only";
+        }
+    }
+
+    return decoder2to4(Number(a), Number(b));
+}
 
 function runDecoder() {
-    let a = document.getElementById("a").value.trim();
-    let b = document.getElementById("b").value.trim();
+    let a = document.getElementById("a").value;
+    let b = document.getElementById("b").value;
 
-    if ((a !== "0" && a !== "1") || (b !== "0" && b !== "1")) {
-        alert("Please enter 0 or 1 only");
+    let result = decoderWithCheck(a, b);
+    let message = document.getElementById("decoderError");
+
+    if (typeof result === "string") {
+        message.innerText = result;
+        for (let i = 0; i < 4; i++) {
+            document.getElementById("y" + i).innerText = "0";
+        }
         return;
     }
 
-    a = Number(a);
-    b = Number(b);
-
-    let outputs = decoder2to4(a, b);
-
-    document.getElementById("y0").innerText = outputs[0];
-    document.getElementById("y1").innerText = outputs[1];
-    document.getElementById("y2").innerText = outputs[2];
-    document.getElementById("y3").innerText = outputs[3];
+    message.innerText = "";
+    for (let i = 0; i < 4; i++) {
+        document.getElementById("y" + i).innerText = result[i];
+    }
 }
