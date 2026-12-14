@@ -58,4 +58,17 @@ function runMux() {
 
     let answer = muxWithCheck(d0, d1, d2, d3, s1, s0);
     document.getElementById("muxResult").innerText = "Output: " + answer;
+    
 }
+
+document.getElementById("runDecoderBtn").addEventListener("click", function () {
+    const A = Number(document.getElementById("a").value);
+    const B = Number(document.getElementById("b").value);
+
+    const outputs = decoder2to4(A, B);
+
+    document.getElementById("y0").textContent = "Y0: " + outputs[0];
+    document.getElementById("y1").textContent = "Y1: " + outputs[1];
+    document.getElementById("y2").textContent = "Y2: " + outputs[2];
+    document.getElementById("y3").textContent = "Y3: " + outputs[3];
+});
