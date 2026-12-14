@@ -107,3 +107,51 @@ function runDecoder() {
         document.getElementById("y" + i).innerText = result[i];
     }
 }
+
+let decoderTable = [
+    [0, 0, 1, 0, 0, 0],
+    [0, 1, 0, 1, 0, 0],
+    [1, 0, 0, 0, 1, 0],
+    [1, 1, 0, 0, 0, 1]
+];
+
+let muxTable = [
+    [0, 0, "D0"],
+    [0, 1, "D1"],
+    [1, 0, "D2"],
+    [1, 1, "D3"]
+];
+
+function checkBinary(names, values) {
+    for (let i = 0; i < values.length; i++) {
+        let text = String(values[i]).trim();
+
+        if (text === "") {
+            return "Error: " + names[i] + " is empty. Please enter 0 or 1 only";
+        }
+        if (text !== "0" && text !== "1") {
+            return "Error: " + names[i] + " is invalid. Please enter 0 or 1 only";
+        }
+    }
+    return "";
+}
+
+function getDecoderRow(a, b) {
+    let error = checkBinary(["A", "B"], [a, b]);
+    if (error !== "") {
+        return error;
+    }
+    return Number(a) * 2 + Number(b);
+}
+
+function getMuxRow(s1, s0) {
+    let error = checkBinary(["S1", "S0"], [s1, s0]);
+    if (error !== "") {
+        return error;
+    }
+    return Number(s1) * 2 + Number(s0);
+}
+
+console.log(getDecoderRow("0", "1"));
+console.log(getMuxRow("1", "0"));
+console.log(getDecoderRow("", "1"));
