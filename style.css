@@ -1,10 +1,12 @@
 
+/* Common Styling */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* Common Page Background */
 body {
     font-family: Arial, sans-serif;
     background-color: #eef2f7;
@@ -12,6 +14,7 @@ body {
     padding: 20px;
 }
 
+/* Common Header */
 header {
     background-color: purple;
     color: white;
@@ -31,11 +34,13 @@ header h2 {
     margin-bottom: 10px;
 }
 
+/* Common Container */
 .container {
     max-width: 900px;
     margin: auto;
 }
 
+/* MUX and Decoder Input Section */
 .input-area {
     background-color: white;
     padding: 25px;
@@ -44,6 +49,7 @@ header h2 {
     border-radius: 10px;
 }
 
+/* MUX and Decoder Headings */
 .input-area h2 {
     color: #173b70;
     margin-bottom: 20px;
@@ -54,12 +60,14 @@ header h2 {
     margin: 20px 0 15px;
 }
 
+/* MUX and Decoder Labels */
 .input-area label {
     display: block;
     margin: 12px 0 6px;
     font-weight: bold;
 }
 
+/* MUX Input Fields */
 .input-area input {
     width: 100%;
     padding: 12px;
@@ -68,6 +76,7 @@ header h2 {
     font-size: 15px;
 }
 
+/* Common Button */
 button {
     background-color: #2563eb;
     color: white;
@@ -83,6 +92,7 @@ button:hover {
     background-color: #173b70;
 }
 
+/* Common Result Section */
 .result-area {
     background-color: #f0fdf4;
     border: 2px solid #16a34a;
@@ -102,8 +112,7 @@ button:hover {
     border-radius: 6px;
 }
 
-
-
+/* Decoder Input Selection */
 .input-area select {
     width: 100%;
     padding: 12px;
@@ -113,6 +122,7 @@ button:hover {
     background-color: white;
 }
 
+/* Decoder Run Button */
 #runDecoderBtn {
     background-color: #2563eb;
     color: white;
@@ -124,15 +134,18 @@ button:hover {
     cursor: pointer;
 }
 
+/* Decoder Button Hover */
 #runDecoderBtn:hover {
     background-color: #173b70;
 }
 
+/* Common Result Text */
 .result-area span {
     font-weight: bold;
     color: #15803d;
 }
 
+/* Responsive Design */
 @media (max-width: 600px) {
     body {
         padding: 10px;
@@ -151,6 +164,7 @@ button:hover {
     }
 }
 
+/* Error Message */
 .error-message {
     color: red;
     background-color: #fee2e2;
@@ -166,6 +180,7 @@ button:hover {
     display: none;
 }
 
+/* Input Focus Effect */
 .input-area input:focus {
     outline: 2px solid #2563eb;
     border-color: #2563eb;
