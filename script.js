@@ -58,10 +58,12 @@ function runMux() {
     if (String(answer).startsWith("Error:")) {
         document.getElementById("muxError").innerText = answer;
         document.getElementById("muxResult").innerText = "Result will appear here.";
+        clearRows("mux");
     }
     else {
         document.getElementById("muxError").innerText = "";
         document.getElementById("muxResult").innerText = "Output: " + answer;
+        showRow("mux", getMuxRow(s1, s0));
     }
 }
 
@@ -73,11 +75,13 @@ function runDecoder() {
 
     if (a === "" || b === "") {
         error.innerText = "Error: Please fill both inputs.";
+        clearRows("dec");
         return;
     }
 
     if ((a !== "0" && a !== "1") || (b !== "0" && b !== "1")) {
         error.innerText = "Error: Invalid input. Please enter 0 or 1 only.";
+        clearRows("dec");
         return;
     }
 
@@ -89,6 +93,7 @@ function runDecoder() {
     document.getElementById("y1").innerText = outputs[1];
     document.getElementById("y2").innerText = outputs[2];
     document.getElementById("y3").innerText = outputs[3];
+    showRow("dec", getDecoderRow(a, b));
 }
 
 
@@ -113,3 +118,64 @@ console.log(getBlockInfo("mux"));
 console.log(getBlockInfo("decoder"));
 console.log(getBlockInfo(""));
 console.log(getBlockInfo("adder"));
+
+let decoderTable = [
+    [0, 0, 1, 0, 0, 0],
+    [0, 1, 0, 1, 0, 0],
+    [1, 0, 0, 0, 1, 0],
+    [1, 1, 0, 0, 0, 1]
+];
+
+let muxTable = [
+    [0, 0, "D0"],
+    [0, 1, "D1"],
+    [1, 0, "D2"],
+    [1, 1, "D3"]
+];
+
+function checkBinary(names, values) {
+    for (let i = 0; i < values.length; i++) {
+        let text = String(values[i]).trim();
+
+        if (text === "") {
+            return "Error: " + names[i] + " is empty. Please enter 0 or 1 only";
+        }
+        if (text !== "0" && text !== "1") {
+            return "Error: " + names[i] + " is invalid. Please enter 0 or 1 only";
+        }
+    }
+    return "";
+}
+
+function getDecoderRow(a, b) {
+    let error = checkBinary(["A", "B"], [a, b]);
+    if (error !== "") {
+        return error;
+    }
+    return Number(a) * 2 + Number(b);
+}
+
+function getMuxRow(s1, s0) {
+    let error = checkBinary(["S1", "S0"], [s1, s0]);
+    if (error !== "") {
+        return error;
+    }
+    return Number(s1) * 2 + Number(s0);
+}
+
+function clearRows(prefix) {
+    for (let i = 0; i < 4; i++) {
+        let row = document.getElementById(prefix + "-row-" + i);
+        if (row) {
+            row.classList.remove("highlight");
+        }
+    }
+}
+
+function showRow(prefix, rowNumber) {
+    clearRows(prefix);
+    let row = document.getElementById(prefix + "-row-" + rowNumber);
+    if (row) {
+        row.classList.add("highlight");
+    }
+}
