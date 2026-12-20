@@ -93,8 +93,8 @@ function runDecoder() {
 
 
 let blockInfo = {
-    mux: "A multiplexer (MUX) selects one input out of many and sends it to the output. The 4-to-1 MUX has four data inputs D0 to D3 and two select lines S1 and S0. The select lines decide which input reaches the output Y.",
-    decoder: "A decoder changes a binary input into one active output. The 2-to-4 decoder has two inputs A and B and four outputs Y0 to Y3. Only the output with the same number as the input becomes 1, the others stay 0."
+    mux: "A multiplexer is a data selector. It has four inputs (D0 to D3) and one output Y. Two select lines (S1 and S0) choose which input goes to the output."
+   decoder: "A decoder turns a binary number into one active output. It has two inputs (A and B) and four outputs (Y0 to Y3). Only the output that matches the input number becomes 1, the others stay 0."
 };
 
 function getBlockInfo(name) {
